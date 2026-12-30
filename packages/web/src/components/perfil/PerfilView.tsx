@@ -1,9 +1,8 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { ArrowLeft, CalendarDays, Camera, Code, Github, Globe, Link2, LogOut, Save, X as XIcon } from 'lucide-react'
 import type { Usuario } from '@topcode/shared'
-import { useTheme } from '../../contexts/ThemeContext'
 import { Button, Spinner } from '../ui'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { cn } from '../ui/cn'
 import { Seccion } from '../ui/Seccion'
 import { FOCO } from '../ui/estilos'
@@ -16,7 +15,6 @@ export type DatosPublicos = {
 }
 
 export function Cabecera({ titulo, onVolver, extra }: { titulo: string; onVolver: () => void; extra?: ReactNode }) {
-  const { navidad } = useTheme()
   return (
     <header className="flex items-center gap-3">
       <button
@@ -27,7 +25,7 @@ export function Cabecera({ titulo, onVolver, extra }: { titulo: string; onVolver
         <ArrowLeft size={16} aria-hidden="true" />
       </button>
       <h1 className="font-extrabold text-3xl md:text-4xl tracking-tight text-text-primary">{titulo}</h1>
-      {navidad && <Copo size={18} className="text-gold-light" />}
+      <Adorno size={18} className="text-gold-light" />
       {extra}
     </header>
   )

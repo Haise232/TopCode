@@ -2,9 +2,8 @@ import { useMemo, useState } from 'react'
 import { CloudUpload, Inbox, LayoutGrid, LayoutList, RefreshCw, Search, SearchX, Upload, X } from 'lucide-react'
 import { MATERIAS } from '@topcode/shared'
 import type { ApunteConAutor } from '../../hooks/useApuntes'
-import { useTheme } from '../../contexts/ThemeContext'
 import { tinta } from '../../lib/tinta'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { Spinner } from '../ui'
 import { cn } from '../ui/cn'
 import { Seccion } from '../ui/Seccion'
@@ -76,7 +75,6 @@ export function ApuntesEsqueleto() {
 }
 
 export default function ApuntesView(p: ApuntesViewProps) {
-  const { navidad } = useTheme()
   const [busqueda, setBusqueda] = useState('')
   const [filtroTipo, setFiltroTipo] = useState<FiltroTipo>('todos')
   const [vistaLista, setVistaLista] = useState(false)
@@ -187,7 +185,7 @@ export default function ApuntesView(p: ApuntesViewProps) {
             {enAsignatura && <VolverAsignaturas onClick={() => { limpiar(); p.onAsignatura(null) }} />}
             <div className="flex items-center gap-2.5 min-w-0">
               <h1 className="font-extrabold text-3xl md:text-4xl tracking-tight text-text-primary truncate">{enAsignatura ? nombreAsignatura : 'Apuntes'}</h1>
-              {navidad && <Copo size={18} className="text-gold-light shrink-0" />}
+              <Adorno size={18} className="text-gold-light shrink-0" />
             </div>
             <div className="mt-2 flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-text-muted">
               <span><b className="font-bold text-text-primary tabular-nums">{cuenta.todos}</b> archivo{cuenta.todos !== 1 ? 's' : ''}</span>

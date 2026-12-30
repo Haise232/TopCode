@@ -1,8 +1,7 @@
 import { useId } from 'react'
 import { ArrowRight, Check, Megaphone } from 'lucide-react'
 import type { Anuncio } from '@topcode/shared'
-import { useTheme } from '../../contexts/ThemeContext'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { cn } from '../ui/cn'
 import { FOCO } from '../ui/estilos'
 import Dialogo from './Dialogo'
@@ -43,7 +42,6 @@ export function AnuncioDialogo({ anuncio, cerrando, onLeido, onAbrir }: {
   /** Si el anuncio trae enlace: marcar como leído e ir a él. */
   onAbrir?: () => void
 }) {
-  const { navidad } = useTheme()
   const id = useId()
   const fecha = new Date(anuncio.created_at).toLocaleDateString('es', {
     weekday: 'long', day: 'numeric', month: 'long',
@@ -64,7 +62,7 @@ export function AnuncioDialogo({ anuncio, cerrando, onLeido, onAbrir }: {
           <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-2xs font-bold uppercase tracking-wider bg-gold/15 text-gold-light">
             <span className="w-1.5 h-1.5 rounded-full bg-gold motion-safe:animate-pulse" aria-hidden="true" />
             Comunicado
-            {navidad && <Copo size={11} />}
+            <Adorno size={11} />
           </span>
         </div>
         <h2 id={`${id}-t`} className="relative mt-4 font-extrabold text-xl sm:text-2xl leading-tight tracking-tight text-text-primary break-words">

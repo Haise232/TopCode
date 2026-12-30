@@ -1,14 +1,15 @@
 import { useId, type ReactNode } from 'react'
 import { useTheme } from '../contexts/ThemeContext'
 
+/* Adornos de Navidad. Se usan a través de Temporada.tsx, que los pinta solo con el tema navideño. */
+
 /**
  * Decoración del borde superior de un contenedor `relative`:
  * - modo claro («Mañana nevada»): franja de jersey navideño;
  * - modo oscuro («Noche de paz»): tira de luces cálidas.
  */
 export function Guirnalda({ bombillas = 28 }: { bombillas?: number }) {
-  const { navidad, modo } = useTheme()
-  if (!navidad) return null
+  const { modo } = useTheme()
   if (modo === 'claro') return <FranjaJersey />
   const paso = 1000 / bombillas
   return (
@@ -34,8 +35,6 @@ export function Guirnalda({ bombillas = 28 }: { bombillas?: number }) {
 
 /** Gorro de Papá Noel para colocar sobre un avatar o logo (`relative`). */
 export function GorroNavidad({ className = '' }: { className?: string }) {
-  const { navidad } = useTheme()
-  if (!navidad) return null
   return (
     <svg
       viewBox="0 0 32 26"
@@ -100,8 +99,6 @@ function FranjaJersey() {
  * Hereda los colores del tema: nieve blanca en claro, azul hielo en oscuro.
  */
 export function PaisajeNevado({ className = '' }: { className?: string }) {
-  const { navidad } = useTheme()
-  if (!navidad) return null
   // Abeto de tres pisos con la base en (x, y) y altura h
   const abeto = (x: number, y: number, h: number) => {
     const a = h * 0.36
@@ -144,8 +141,6 @@ export function PaisajeNevado({ className = '' }: { className?: string }) {
 
 /** Montoncitos de nieve sobre el borde superior de una tarjeta `relative`. */
 export function CapaNieve() {
-  const { navidad } = useTheme()
-  if (!navidad) return null
   return (
     <svg
       viewBox="0 0 400 18"

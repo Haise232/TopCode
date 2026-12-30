@@ -26,6 +26,9 @@ export type {
 // Cache
 export { cacheGet, cacheSet, cacheInvalidate, cacheInvalidatePrefix } from './lib/cache'
 
+// Carnaval (temporada)
+export { actoCarnaval, carnavalDe, cuentaAtrasCarnaval, esCarnaval, esTemporadaCarnaval, martesDeCarnaval } from './lib/carnaval'
+
 // Constants
 export type { ClaseId, ClaseInfo } from './constants/clases'
 export { CLASES, CLASE_UNICA, claseInfo } from './constants/clases'

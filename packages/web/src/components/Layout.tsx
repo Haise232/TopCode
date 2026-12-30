@@ -11,7 +11,7 @@ import PrivateMessageToast from './PrivateMessageToast'
 import ActivityToast from './ActivityToast'
 import MobileNav, { type ItemMovil } from './MobileNav'
 import Pattern from './Pattern'
-import { Guirnalda, GorroNavidad } from './Navidad'
+import { Gorro, Guirnalda } from './Temporada'
 import { cn } from './ui/cn'
 
 const ROUTE_PREFETCH: Record<string, () => Promise<unknown>> = {
@@ -97,7 +97,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               }}
             />
             <GraduationCap size={16} className="text-white absolute hidden" aria-hidden />
-            <GorroNavidad className="-top-3 -right-2.5 w-6 h-5 rotate-[18deg]" />
+            <Gorro className="-top-3 -right-2.5 w-6 h-5 rotate-[18deg]" />
           </div>
           {expanded && (
             <span className="font-bold text-sm tracking-tight text-text-primary whitespace-nowrap">

@@ -61,6 +61,34 @@
   --c-luz-3:          255 241 214;   /* bombillas: blanco cálido */
 }
 
+/* Modo oscuro — Carnaval «Noche de gala»: escenario en penumbra violeta, fucsia, turquesa y oro */
+[data-theme="carnaval"] {
+  --c-bg:             22 11 38;
+  --c-surface:        34 20 56;
+  --c-surface-2:      44 27 70;
+  --c-input:          27 15 46;
+  --c-primary:        236 72 153;
+  --c-primary-dark:   190 34 115;
+  --c-primary-light:  249 158 205;
+  --c-secondary:      45 196 190;
+  --c-secondary-dark: 24 140 140;
+  --c-secondary-light:120 226 220;
+  --c-teal:           45 196 190;
+  --c-teal-dark:      24 140 140;
+  --c-teal-light:     120 226 220;
+  --c-gold:           250 190 60;
+  --c-gold-dark:      214 146 24;
+  --c-gold-light:     255 216 122;
+  --c-text:           248 241 252;
+  --c-text-secondary: 192 174 212;
+  --c-text-muted:     146 126 170;
+  --c-text-faint:     102 84 126;
+  --bg-top:           #2a1246;
+  --bg-bottom:        #0f061c;
+  --c-violeta:        160 108 245;
+  --c-naranja:        255 134 64;
+}
+
 /* Elementos que dependen solo del modo (oscuro) */
 :root {
   color-scheme: dark;
@@ -136,7 +164,37 @@
   --bg-bottom:        #efe7da;
 }
 
-:root {
+/* Carnaval en claro «Carnaval de Día»: sol, mar de Las Canteras y fucsia de comparsa */
+[data-mode="claro"][data-theme="carnaval"] {
+  --c-bg:             251 247 252;
+  --c-surface:        255 255 255;
+  --c-surface-2:      245 237 248;
+  --c-input:          253 250 254;
+  --c-primary:        214 36 126;
+  --c-primary-dark:   176 22 100;
+  --c-primary-light:  184 24 106;
+  --c-secondary:      0 140 146;
+  --c-secondary-dark: 0 104 112;
+  --c-secondary-light:0 114 122;
+  --c-teal:           0 140 146;
+  --c-teal-dark:      0 104 112;
+  --c-teal-light:     0 114 122;
+  --c-gold:           232 156 12;
+  --c-gold-dark:      172 108 0;
+  --c-gold-light:     148 92 0;
+  --c-text:           42 20 56;
+  --c-text-secondary: 92 68 108;
+  --c-text-muted:     124 102 140;
+  --c-text-faint:     170 152 182;
+  --bg-top:           #fffdff;
+  --bg-bottom:        #f3e6f5;
+  --c-violeta:        122 66 208;
+  --c-naranja:        242 104 34;
+}
+
+/* También en [data-theme]: las miniaturas de Admin → Diseños anidan otro tema en la página */
+:root,
+[data-theme] {
   /* Alias de compatibilidad: se usan en estilos en línea y en CSS suelto */
   --color-bg:             rgb(var(--c-bg));
   --color-surface:        rgb(var(--c-surface));
@@ -373,3 +431,40 @@
   box-shadow: 0 2px 6px rgba(150, 30, 42, 0.18);
 }
 .jersey svg { width: 100%; height: 100%; display: block; }
+
+
+/* ── Decoración de Carnaval ────────────────────────────────────────────── */
+
+/* Banderines (modo claro) y marquesina de bombillas (modo oscuro) */
+.banderines, .marquesina {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+.banderines { height: 18px; filter: drop-shadow(0 2px 2px rgba(80, 20, 90, 0.16)); }
+.marquesina { height: 14px; }
+.banderines svg, .marquesina svg { width: 100%; height: 100%; display: block; }
+
+/* Las bombillas se encienden por turnos y la luz «corre» por el borde */
+.marquesina .turno { animation: marquesina 1.8s steps(1) infinite; opacity: 0.3; }
+.marquesina .turno:nth-of-type(2) { animation-delay: 0.6s; }
+.marquesina .turno:nth-of-type(3) { animation-delay: 1.2s; }
+@keyframes marquesina { 0%, 100% { opacity: 1; } 34% { opacity: 0.3; } }
+
+/* Focos del escenario (modo oscuro) */
+.foco { transform-box: fill-box; transform-origin: 50% 100%; animation: foco 9s ease-in-out infinite alternate; }
+.foco:nth-of-type(2) { animation-duration: 12s; animation-direction: alternate-reverse; }
+.foco:nth-of-type(3) { animation-duration: 10s; animation-delay: -4s; }
+@keyframes foco { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+
+/* La sardina asoma entre las olas */
+.sardina { transform-box: fill-box; transform-origin: center; animation: sardina 5s ease-in-out infinite; }
+@keyframes sardina { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquesina .turno { animation: none; opacity: 0.85; }
+  .foco, .sardina { animation: none; }
+}

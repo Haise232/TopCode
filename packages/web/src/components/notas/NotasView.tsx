@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { BookOpen, ChevronDown, ChevronUp, Plus, RefreshCw, Trash2, User } from 'lucide-react'
 import type { Nota, UsuarioPublico } from '@topcode/shared'
 import { useTheme } from '../../contexts/ThemeContext'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { Button } from '../ui'
 import { cn } from '../ui/cn'
 import { FOCO, SUPERFICIE } from '../ui/estilos'
@@ -51,9 +51,9 @@ export function NotasEsqueleto() {
 
 /** Media global destacada. */
 function Resumen({ notas, nMaterias }: { notas: Nota[]; nMaterias: number }) {
-  const { navidad } = useTheme()
+  const { fiesta } = useTheme()
   const media = notas.reduce((s, n) => s + n.media, 0) / notas.length
-  const nivel = nivelNota(media, navidad)
+  const nivel = nivelNota(media, fiesta)
   const aprobadas = notas.filter(n => n.media >= 5).length
   return (
     <div className={cn(SUPERFICIE, 'p-5 sm:p-6 flex items-center gap-5 sm:gap-8')}>
@@ -84,10 +84,10 @@ function Resumen({ notas, nMaterias }: { notas: Nota[]; nMaterias: number }) {
 function TarjetaMateria({ materia, notas, canDelete, onDelete }: {
   materia: string; notas: Nota[]; canDelete: boolean; onDelete: (n: Nota) => void
 }) {
-  const { navidad } = useTheme()
+  const { fiesta } = useTheme()
   const [abierta, setAbierta] = useState(true)
   const prom = promedioMateria(notas)
-  const nivel = prom !== null ? nivelNota(prom, navidad) : 'bien'
+  const nivel = prom !== null ? nivelNota(prom, fiesta) : 'bien'
   const idLista = `notas-${materia.replace(/\W+/g, '-')}`
 
   return (
@@ -142,7 +142,6 @@ function TarjetaMateria({ materia, notas, canDelete, onDelete }: {
 }
 
 export default function NotasView(p: NotasViewProps) {
-  const { navidad } = useTheme()
   const byMateria = groupByMateria(p.notas)
   const materias = Object.keys(byMateria).sort((a, b) => a.localeCompare(b))
 
@@ -157,7 +156,7 @@ export default function NotasView(p: NotasViewProps) {
                 <h1 className="font-extrabold text-3xl md:text-4xl tracking-tight text-text-primary">
                   {p.isAdmin ? 'Notas' : 'Mis notas'}
                 </h1>
-                {navidad && <Copo size={18} className="text-gold-light" />}
+                <Adorno size={18} className="text-gold-light" />
               </div>
               <p className="mt-2 text-xs text-text-muted">
                 {p.isAdmin && p.targetNombre

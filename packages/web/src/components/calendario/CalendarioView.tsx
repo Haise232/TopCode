@@ -1,8 +1,7 @@
 import { useState, type MutableRefObject } from 'react'
 import { CalendarDays, ChevronDown, ChevronUp, FileUp, Plus, RefreshCw, Zap } from 'lucide-react'
 import type { EventoCalendario, TipoEvento } from '@topcode/shared'
-import { useTheme } from '../../contexts/ThemeContext'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { Button } from '../ui'
 import { cn } from '../ui/cn'
 import { Seccion } from '../ui/Seccion'
@@ -99,7 +98,6 @@ function diasHasta(fecha: string) {
 }
 
 export default function CalendarioView(p: CalendarioViewProps) {
-  const { navidad } = useTheme()
   const [calAbierto, setCalAbierto] = useState(false)
   const esActividades = p.vista === 'actividades'
   const hayFiltros = !!p.searchQuery || p.categoriaFilter !== 'todas' || p.filtroEstado !== 'todas'
@@ -142,7 +140,7 @@ export default function CalendarioView(p: CalendarioViewProps) {
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
               <h1 className="font-extrabold text-3xl md:text-4xl tracking-tight text-text-primary">Calendario</h1>
-              {navidad && <Copo size={18} className="text-gold-light" />}
+              <Adorno size={18} className="text-gold-light" />
             </div>
             <div className="mt-2 flex items-center gap-x-3 gap-y-1.5 flex-wrap text-xs text-text-muted">
               {p.todayCount > 0 && (

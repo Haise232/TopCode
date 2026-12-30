@@ -1,9 +1,8 @@
 import { useState, type ElementType, type ReactNode } from 'react'
 import { Eye, EyeOff, GraduationCap } from 'lucide-react'
 import { useTheme } from '../../contexts/ThemeContext'
-import { Nieve } from '../Pattern'
-import { CapaNieve, Copo, GorroNavidad, Guirnalda, PaisajeNevado } from '../Navidad'
-import { cuentaAtrasNavidad } from '../../lib/temporada'
+import { Adorno, CapaTarjeta, Gorro, Guirnalda, Paisaje, Particulas } from '../Temporada'
+import { cuentaAtrasDe } from '../../lib/temporada'
 import { cn } from '../ui/cn'
 import { FOCO, SUPERFICIE } from '../ui/estilos'
 
@@ -16,13 +15,13 @@ export const BOTON_PRINCIPAL = cn(
   FOCO,
 )
 
-/** Cuadrado de marca con el birrete (y el gorro en Navidad). */
+/** Cuadrado de marca con el birrete (y el gorro o tocado de temporada). */
 export function LogoMarca({ size = 'md' }: { size?: 'md' | 'lg' }) {
   const grande = size === 'lg'
   return (
     <span className={cn('relative flex items-center justify-center bg-primary-dark text-white', grande ? 'w-14 h-14 rounded-2xl' : 'w-10 h-10 rounded-xl')}>
       <GraduationCap size={grande ? 26 : 20} aria-hidden="true" />
-      <GorroNavidad className={grande ? '-top-4 -left-3 w-9 -rotate-12' : '-top-3 -left-2 w-7 -rotate-12'} />
+      <Gorro className={grande ? '-top-4 -left-3 w-9 -rotate-12' : '-top-3 -left-2 w-7 -rotate-12'} />
     </span>
   )
 }
@@ -41,14 +40,14 @@ export interface PuntoMarca { Icon: ElementType; texto: string }
 function PanelMarca({ etiqueta, titulo, acento, bajada, puntos }: {
   etiqueta: string; titulo: string; acento: string; bajada: string; puntos: PuntoMarca[]
 }) {
-  const { navidad } = useTheme()
+  const { fiesta } = useTheme()
   return (
     <aside className={cn(
       'hidden lg:flex flex-col justify-between w-[460px] shrink-0 sticky top-0 h-screen min-h-[680px] p-10 pt-12 overflow-hidden bg-surface-2 border-r border-ov/[0.07]',
-      navidad && 'pb-40 bg-[radial-gradient(90%_55%_at_15%_0%,rgb(var(--c-gold)/0.16),transparent_70%)]',
+      fiesta && 'pb-40 bg-[radial-gradient(90%_55%_at_15%_0%,rgb(var(--c-gold)/0.16),transparent_70%)]',
     )}>
-      {navidad && <div className="absolute inset-0 pointer-events-none" aria-hidden="true"><Nieve /></div>}
-      <PaisajeNevado className="h-36" />
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true"><Particulas /></div>
+      <Paisaje className="h-36" />
 
       <div className="relative flex items-center gap-3">
         <LogoMarca />
@@ -76,7 +75,7 @@ function PanelMarca({ etiqueta, titulo, acento, bajada, puntos }: {
         </ul>
       </div>
 
-      <p className={cn('relative text-xs', navidad ? 'text-text-secondary' : 'text-text-muted')}>
+      <p className={cn('relative text-xs', fiesta ? 'text-text-secondary' : 'text-text-muted')}>
         © {new Date().getFullYear()} TopCode · Informática (DAM·DAW·ASIR)
       </p>
     </aside>
@@ -85,7 +84,7 @@ function PanelMarca({ etiqueta, titulo, acento, bajada, puntos }: {
 
 /** Estructura común de Login y Registro: panel de marca + columna del formulario. */
 export function AccesoLayout({ panel, children }: { panel: Parameters<typeof PanelMarca>[0]; children: ReactNode }) {
-  const { navidad } = useTheme()
+  const { fiesta } = useTheme()
   return (
     <div className="min-h-screen flex bg-bg relative">
       {/* Menos bombillas en móvil para que no queden amontonadas */}
@@ -94,10 +93,10 @@ export function AccesoLayout({ panel, children }: { panel: Parameters<typeof Pan
       <PanelMarca {...panel} />
       <main className={cn(
         'flex-1 min-w-0 flex items-center justify-center px-4 pt-10 pb-8 sm:p-8 relative overflow-hidden',
-        navidad && 'pb-28 sm:pb-32 lg:pb-8 bg-[radial-gradient(70%_50%_at_50%_0%,rgb(var(--c-primary)/0.07),transparent_70%)]',
+        fiesta && 'pb-28 sm:pb-32 lg:pb-8 bg-[radial-gradient(70%_50%_at_50%_0%,rgb(var(--c-primary)/0.07),transparent_70%)]',
       )}>
-        {navidad && <div className="absolute inset-0 pointer-events-none" aria-hidden="true"><Nieve densidad={0.5} /></div>}
-        <PaisajeNevado className="h-24 sm:h-28 lg:hidden" />
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true"><Particulas densidad={0.5} /></div>
+        <Paisaje className="h-24 sm:h-28 lg:hidden" />
         <div className="w-full max-w-[400px] relative">
           <div className="flex items-center gap-3 mb-8 lg:hidden">
             <LogoMarca />
@@ -113,10 +112,10 @@ export function AccesoLayout({ panel, children }: { panel: Parameters<typeof Pan
   )
 }
 
-/** Píldora con la cuenta atrás navideña (solo en temporada). */
+/** Píldora con la cuenta atrás de la temporada (Navidad o Carnaval). */
 export function CuentaAtras({ className }: { className?: string }) {
-  const { navidad } = useTheme()
-  const cuenta = navidad ? cuentaAtrasNavidad() : null
+  const { tema } = useTheme()
+  const cuenta = cuentaAtrasDe(tema)
   if (!cuenta) return null
   return (
     <p className={cn(
@@ -124,7 +123,7 @@ export function CuentaAtras({ className }: { className?: string }) {
       cuenta.especial ? 'bg-primary/10 text-primary-light' : 'bg-gold/15 text-gold-light',
       className,
     )}>
-      <Copo size={12} className="motion-safe:animate-[spin_8s_linear_infinite]" />
+      <Adorno size={12} className={tema === 'navidad' ? 'motion-safe:animate-[spin_8s_linear_infinite]' : 'motion-safe:animate-sway'} />
       {cuenta.texto}
     </p>
   )
@@ -142,10 +141,10 @@ export function CabeceraForm({ titulo, subtitulo }: { titulo: string; subtitulo:
 
 /** Tarjeta que envuelve el formulario. */
 export function TarjetaForm({ children }: { children: ReactNode }) {
-  const { navidad } = useTheme()
+  const { fiesta } = useTheme()
   return (
-    <div className={cn(SUPERFICIE, 'relative p-5 sm:p-6', navidad && 'mt-3')}>
-      <CapaNieve />
+    <div className={cn(SUPERFICIE, 'relative p-5 sm:p-6', fiesta && 'mt-3')}>
+      <CapaTarjeta />
       {children}
     </div>
   )

@@ -1,6 +1,5 @@
 import { Hash, Search, Users } from 'lucide-react'
-import { useTheme } from '../../contexts/ThemeContext'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { SkeletonBox } from '../Skeleton'
 import { cn } from '../ui/cn'
 import { FOCO } from '../ui/estilos'
@@ -22,13 +21,12 @@ export function PanelConversaciones({
   onGeneral: () => void
   children: React.ReactNode
 }) {
-  const { navidad } = useTheme()
   return (
     <aside className={cn('flex-col shrink-0 min-h-0 bg-surface w-full md:w-[320px] md:border-r border-ov/[0.07]', className)}>
       <div className="px-4 pt-5 pb-3 shrink-0">
         <div className="flex items-center gap-2.5">
           <h1 className="font-extrabold text-3xl tracking-tight text-text-primary">Chat</h1>
-          {navidad && <Copo size={16} className="text-gold-light" />}
+          <Adorno size={16} className="text-gold-light" />
         </div>
         <p className="mt-1.5 text-xs text-text-muted">Canal de la clase y mensajes directos</p>
       </div>

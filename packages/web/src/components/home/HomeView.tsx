@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { CalendarDays, CalendarX2, GraduationCap, RefreshCw, Shield, Users, X } from 'lucide-react'
 import { claseInfo, type EventoCalendario, type HorarioClase, type Usuario } from '@topcode/shared'
 import { useTheme } from '../../contexts/ThemeContext'
-import { cuentaAtrasNavidad } from '../../lib/temporada'
+import { cuentaAtrasDe, saludoDe } from '../../lib/temporada'
 import { tinta } from '../../lib/tinta'
-import { Copo, GorroNavidad } from '../Navidad'
+import { Adorno, Gorro } from '../Temporada'
 import SelectorModo from '../SelectorModo'
 import { Modal } from '../ui/Modal'
 import { cn } from '../ui/cn'
@@ -53,14 +53,15 @@ interface HomeViewProps {
 export default function HomeView({
   usuario, horarioPorDia, proximoEvento, proximaActividad, dudasRecientes, refreshing, onRefresh, onNavigate,
 }: HomeViewProps) {
-  const { navidad } = useTheme()
+  const { tema } = useTheme()
   const [semanaAbierta, setSemanaAbierta] = useState(false)
   const [faltasAbierto, setFaltasAbierto] = useState(false)
 
   const initial = (usuario?.nombre?.[0] ?? 'U').toUpperCase()
   const { texto: saludo, emoji } = saludoEmoji()
   const esAdmin = usuario?.rol === 'admin'
-  const cuentaAtras = navidad ? cuentaAtrasNavidad() : null
+  const cuentaAtras = cuentaAtrasDe(tema)
+  const saludoFiesta = saludoDe(tema)
   const clase = claseInfo(usuario?.clase)
 
   return (
@@ -71,11 +72,11 @@ export default function HomeView({
         <header className="flex justify-between items-start gap-4">
           <div className="min-w-0 flex flex-col">
             <div className="flex items-center gap-1.5 text-text-muted">
-              {navidad
-                ? <Copo size={14} className="text-gold-light" />
+              {saludoFiesta
+                ? <Adorno size={14} className="text-gold-light" />
                 : <span className="text-sm leading-none" aria-hidden="true">{emoji}</span>}
               <span className="text-xs font-semibold tracking-widest uppercase">
-                {navidad ? 'Felices fiestas' : saludo}
+                {saludoFiesta ?? saludo}
               </span>
             </div>
 
@@ -125,7 +126,7 @@ export default function HomeView({
                   </div>
                 )}
               </button>
-              <GorroNavidad className="-top-3 -left-2 w-7 -rotate-12" />
+              <Gorro className="-top-3 -left-2 w-7 -rotate-12" />
             </div>
           </div>
         </header>

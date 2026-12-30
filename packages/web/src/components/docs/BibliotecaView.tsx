@@ -5,8 +5,7 @@ import type { DocBusqueda, DocColeccion } from '../../hooks/useDocs'
 import { materiaLabel } from '../../hooks/useDocs'
 import { parseFrontmatter } from '../../lib/markdown'
 import { tinta } from '../../lib/tinta'
-import { useTheme } from '../../contexts/ThemeContext'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { Button } from '../ui'
 import { cn } from '../ui/cn'
 import { FOCO, SUPERFICIE_PULSABLE, materiaColor, mez } from '../ui/estilos'
@@ -49,7 +48,6 @@ export interface BibliotecaViewProps {
 }
 
 export default function BibliotecaView(p: BibliotecaViewProps) {
-  const { navidad } = useTheme()
   const enAsignatura = p.asignatura !== null
   const visibles = enAsignatura ? p.colecciones.filter(c => c.materia === p.asignatura) : p.colecciones
   const totalPaginas = visibles.reduce((n, c) => n + (c.paginas ?? 0), 0)
@@ -88,7 +86,7 @@ export default function BibliotecaView(p: BibliotecaViewProps) {
               <h1 className="font-extrabold text-3xl md:text-4xl tracking-tight text-text-primary truncate">
                 {enAsignatura ? materiaLabel(p.asignatura!) : 'Documentación'}
               </h1>
-              {navidad && <Copo size={18} className="text-gold-light shrink-0" />}
+              <Adorno size={18} className="text-gold-light shrink-0" />
             </div>
             <div className="mt-2 flex items-center gap-x-3 gap-y-1.5 flex-wrap text-xs text-text-muted">
               {p.loading ? <span>Cargando biblioteca…</span> : (

@@ -1,7 +1,6 @@
 import { Plus, Search, Sparkles, X } from 'lucide-react'
 import type { Prompt, PromptCategoria } from '@topcode/shared'
-import { useTheme } from '../../contexts/ThemeContext'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { SkeletonBox } from '../Skeleton'
 import { Button } from '../ui'
 import { cn } from '../ui/cn'
@@ -68,7 +67,6 @@ function Esqueleto() {
 }
 
 export default function PromptsView(p: PromptsViewProps) {
-  const { navidad } = useTheme()
   const hayFiltros = p.filtro !== 'todos' || p.busqueda.trim() !== ''
   const cuenta = (c: PromptCategoria) => p.prompts.filter(x => x.categoria === c).length
 
@@ -79,7 +77,7 @@ export default function PromptsView(p: PromptsViewProps) {
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
               <h1 className="font-extrabold text-3xl md:text-4xl tracking-tight text-text-primary">Prompts IA</h1>
-              {navidad && <Copo size={18} className="text-gold-light" />}
+              <Adorno size={18} className="text-gold-light" />
             </div>
             <div className="mt-2 flex items-center gap-x-3 gap-y-1.5 flex-wrap text-xs text-text-muted">
               {!p.loading && !p.error && (

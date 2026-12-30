@@ -1,11 +1,15 @@
-import { temaDeTemporada } from '../lib/temporada'
-import { Nieve } from './Pattern'
+import { temaActivo, type Tema } from '../lib/temporada'
+import LoadingCarnaval from './LoadingCarnaval'
+import { cn } from './ui/cn'
+import { Nieve } from './Nieve'
 
-// Se lee la fecha directamente (no el contexto): el loader también se pinta como
-// fallback de Suspense y fuera del ThemeProvider.
-export default function Loading() {
-  if (temaDeTemporada() === 'navidad') return <LoadingNavidad />
-  return <LoadingTerminal />
+// El tema se lee directamente (no del contexto): el loader también se pinta como
+// fallback de Suspense y fuera del ThemeProvider. `muestra` = miniatura de Admin → Diseños.
+export default function Loading({ tema = temaActivo(), muestra = false }: { tema?: Tema; muestra?: boolean }) {
+  const alto = muestra ? '' : 'min-h-screen'
+  if (tema === 'navidad') return <LoadingNavidad alto={alto} />
+  if (tema === 'carnaval') return <LoadingCarnaval alto={alto} />
+  return <LoadingTerminal alto={alto} />
 }
 
 /* ── Árbol de carga (Navidad) ───────────────────────────────────────────────
@@ -53,9 +57,9 @@ function piso(cima: number, base: number, ancho: number, ondas: number) {
 /** De abajo arriba, para que cada piso quede por encima del de debajo. */
 const PISOS = [piso(54, 110, 44, 5), piso(34, 80, 34, 4), piso(16, 52, 24, 3)]
 
-function LoadingNavidad() {
+function LoadingNavidad({ alto }: { alto: string }) {
   return (
-    <div className="relative flex items-center justify-center h-full min-h-screen bg-bg overflow-hidden" aria-live="polite" aria-busy="true">
+    <div className={cn('relative flex items-center justify-center h-full bg-bg overflow-hidden', alto)} aria-live="polite" aria-busy="true">
       <div className="absolute inset-0" aria-hidden="true"><Nieve densidad={0.6} /></div>
       <div className="relative flex flex-col items-center gap-4" role="status" aria-label="Cargando">
         <svg viewBox="0 0 120 140" className="arbol-loader w-44 h-52" aria-hidden="true">
@@ -188,9 +192,9 @@ function LoadingNavidad() {
   )
 }
 
-function LoadingTerminal() {
+function LoadingTerminal({ alto }: { alto: string }) {
   return (
-    <div className="flex items-center justify-center h-full min-h-screen bg-bg" aria-live="polite" aria-busy="true">
+    <div className={cn('flex items-center justify-center h-full bg-bg', alto)} aria-live="polite" aria-busy="true">
       <div className="terminal-loader" role="status" aria-label="Cargando">
         <div className="terminal-header">
           <div className="terminal-title">Status</div>

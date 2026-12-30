@@ -69,7 +69,7 @@ function EsqueletoMensajes() {
 }
 
 export function VacioCanal() {
-  const { navidad } = useTheme()
+  const { tema } = useTheme()
   return (
     <div className="flex-1 flex flex-col items-center justify-center gap-3 text-center py-12 px-6">
       <span className="w-14 h-14 flex items-center justify-center rounded-full bg-gold/15 text-gold-light">
@@ -78,8 +78,8 @@ export function VacioCanal() {
       <div className="flex flex-col gap-1.5">
         <p className="font-bold text-lg text-text-primary">El canal está tranquilo por ahora</p>
         <p className="text-sm leading-relaxed max-w-xs text-text-muted">
-          {navidad
-            ? 'Sé el primero en escribir algo y reparte un poco de espíritu navideño'
+          {tema === 'navidad' ? 'Sé el primero en escribir algo y reparte un poco de espíritu navideño'
+            : tema === 'carnaval' ? 'Sé el primero en escribir algo y que empiece la fiesta'
             : 'Sé el primero en escribir algo y empieza la conversación'}
         </p>
       </div>

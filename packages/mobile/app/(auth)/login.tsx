@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { colores, esNavidad } from '../../src/lib/tema'
+import { colores, saludoFiesta } from '../../src/lib/tema'
 import {
   View, Text, TextInput, TouchableOpacity,
   StyleSheet, ActivityIndicator, KeyboardAvoidingView, Platform,
@@ -30,7 +30,7 @@ export default function LoginScreen() {
       <View style={styles.card}>
         <Text style={styles.title}>TopCode</Text>
         <Text style={styles.subtitle}>Intranet académica</Text>
-        {esNavidad && <Text style={styles.fiestas}>❄ Felices fiestas ❄</Text>}
+        {saludoFiesta && <Text style={styles.fiestas}>{saludoFiesta}</Text>}
 
         <TextInput
           style={styles.input}

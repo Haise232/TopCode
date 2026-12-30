@@ -1,7 +1,6 @@
 import { ChevronRight, HelpCircle, MessageCircle, Plus } from 'lucide-react'
 import type { ForoPost } from '@topcode/shared'
-import { useTheme } from '../../contexts/ThemeContext'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { SkeletonBox } from '../Skeleton'
 import { Button } from '../ui'
 import { cn } from '../ui/cn'
@@ -123,7 +122,6 @@ function Vacio({ titulo, mensaje, accion }: { titulo: string; mensaje: string; a
 }
 
 export default function ForoView(p: ForoViewProps) {
-  const { navidad } = useTheme()
   const sinResolver = p.posts.filter(x => !x.resuelto).length
   const hayFiltros = p.filtroMateria !== 'todos' || p.soloSinResolver
 
@@ -134,7 +132,7 @@ export default function ForoView(p: ForoViewProps) {
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
               <h1 className="font-extrabold text-3xl md:text-4xl tracking-tight text-text-primary">Foro de dudas</h1>
-              {navidad && <Copo size={18} className="text-gold-light" />}
+              <Adorno size={18} className="text-gold-light" />
             </div>
             <div className="mt-2 flex items-center gap-x-3 gap-y-1.5 flex-wrap text-xs text-text-muted">
               {p.loading ? (

@@ -1,5 +1,5 @@
-// Paleta centralizada con dos temporadas: clásico y navidad.
-// La decoración navideña va del 1 de noviembre al 7 de enero (inclusive).
+// Paleta centralizada por temporadas: clásico, navidad (1 nov – 7 ene) y carnaval (8 ene – fin de fiesta).
+import { esCarnaval, esTemporadaCarnaval } from '@topcode/shared'
 
 export interface Paleta {
   bg: string
@@ -48,7 +48,23 @@ export const NAVIDAD: Paleta = {
   textMuted: '#6a7a9c',
 }
 
-export type Temporada = 'navidad' | 'clasico'
+// Carnaval «Noche de gala»: violeta, fucsia, turquesa y oro (igual que la web en oscuro)
+export const CARNAVAL: Paleta = {
+  bg: '#160b26',
+  surface: '#221438',
+  surface2: '#2c1b46',
+  border: '#3d2860',
+  primary: '#ec4899',
+  primaryDark: '#be2273',
+  primaryLight: '#f99ecd',
+  teal: '#2dc4be',
+  gold: '#fabe3c',
+  text: '#f8f1fc',
+  textSecondary: '#c0aed4',
+  textMuted: '#927eaa',
+}
+
+export type Temporada = 'navidad' | 'carnaval' | 'clasico'
 
 export function temaDeTemporada(fecha: Date = new Date()): Temporada {
   const mes = fecha.getMonth() + 1 // 1-12
@@ -56,8 +72,18 @@ export function temaDeTemporada(fecha: Date = new Date()): Temporada {
   if (mes === 11) return 'navidad'
   if (mes === 12) return 'navidad'
   if (mes === 1 && dia <= 7) return 'navidad'
+  if (esTemporadaCarnaval(fecha)) return 'carnaval'
   return 'clasico'
 }
 
-export const esNavidad = temaDeTemporada() === 'navidad'
-export const colores: Paleta = esNavidad ? NAVIDAD : CLASICO
+const PALETAS: Record<Temporada, Paleta> = { clasico: CLASICO, navidad: NAVIDAD, carnaval: CARNAVAL }
+const SALUDOS: Record<Temporada, string | null> = {
+  clasico: null,
+  navidad: '❄ Felices fiestas ❄',
+  carnaval: esCarnaval() ? '🎭 Feliz Carnaval 🎭' : '🎭 Ya huele a Carnaval 🎭',
+}
+
+const temporada = temaDeTemporada()
+export const colores: Paleta = PALETAS[temporada]
+/** Saludo de temporada (null en el tema clásico). */
+export const saludoFiesta = SALUDOS[temporada]

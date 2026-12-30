@@ -1,13 +1,13 @@
-import { useState, type ReactNode } from 'react'
-import { RefreshCw, Search, UserSearch, Users } from 'lucide-react'
+import { useState, type ElementType, type ReactNode } from 'react'
+import { Palette, RefreshCw, Search, UserSearch, Users } from 'lucide-react'
 import { claseInfo, type Usuario } from '@topcode/shared'
-import { useTheme } from '../../contexts/ThemeContext'
 import { tinta } from '../../lib/tinta'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { cn } from '../ui/cn'
 import { Seccion } from '../ui/Seccion'
 import { FOCO, SUPERFICIE } from '../ui/estilos'
 import Anuncios, { type AnunciosProps } from './Anuncios'
+import Disenos from './Disenos'
 import FilaUsuario, { type AccionesUsuario } from './FilaUsuario'
 
 export interface AdminViewProps extends AccionesUsuario {
@@ -31,8 +31,14 @@ function Dato({ etiqueta, valor, resaltado }: { etiqueta: string; valor: number;
   )
 }
 
+type Pestana = 'gestion' | 'disenos'
+const PESTANAS: { valor: Pestana; etiqueta: string; Icon: ElementType }[] = [
+  { valor: 'gestion', etiqueta: 'Gestión', Icon: Users },
+  { valor: 'disenos', etiqueta: 'Diseños', Icon: Palette },
+]
+
 export default function AdminView(p: AdminViewProps) {
-  const { navidad } = useTheme()
+  const [pestana, setPestana] = useState<Pestana>('gestion')
   const [verRechazados, setVerRechazados] = useState(false)
   const [busqueda, setBusqueda] = useState('')
   const [filtroRol, setFiltroRol] = useState<FiltroRol>('todos')
@@ -66,7 +72,7 @@ export default function AdminView(p: AdminViewProps) {
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
               <h1 className="font-extrabold text-3xl md:text-4xl tracking-tight text-text-primary">Panel Admin</h1>
-              {navidad && <Copo size={18} className="text-gold-light" />}
+              <Adorno size={18} className="text-gold-light" />
             </div>
             <div className="mt-2 flex items-center gap-x-3 gap-y-1.5 flex-wrap text-xs text-text-muted">
               <span>Control de accesos y roles</span>
@@ -84,6 +90,17 @@ export default function AdminView(p: AdminViewProps) {
           </button>
         </header>
 
+        <div role="tablist" aria-label="Secciones del panel" className="flex gap-1 border-b border-ov/[0.08]">
+          {PESTANAS.map(({ valor, etiqueta, Icon }) => (
+            <button key={valor} type="button" role="tab" aria-selected={pestana === valor} onClick={() => setPestana(valor)}
+              className={cn('-mb-px flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 rounded-t-lg transition-colors', FOCO,
+                pestana === valor ? 'border-primary text-primary-light' : 'border-transparent text-text-muted hover:text-text-secondary')}>
+              <Icon size={15} aria-hidden="true" />{etiqueta}
+            </button>
+          ))}
+        </div>
+
+        {pestana === 'disenos' ? <Disenos /> : <>
         {/* ── Resumen ── */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Dato etiqueta="Solicitudes" valor={pendientes.length} resaltado={pendientes.length > 0} />
@@ -163,6 +180,7 @@ export default function AdminView(p: AdminViewProps) {
             {p.horario}
           </div>
         </div>
+        </>}
       </div>
     </div>
   )

@@ -6,6 +6,7 @@ import Layout from './components/Layout'
 import Loading from './components/Loading'
 import CambiarPasswordObligatorio from './components/CambiarPasswordObligatorio'
 import InstallPrompt from './components/InstallPrompt'
+import VistaPrevia from './components/VistaPrevia'
 import { PerfilErrorView, AccesoPendienteView } from './components/acceso/Avisos'
 import { supabase } from './lib/supabase'
 
@@ -111,6 +112,7 @@ export default function App() {
       <AuthProvider>
         <AppRoutes />
         <InstallPrompt />
+        <VistaPrevia />
       </AuthProvider>
     </ThemeProvider>
   )

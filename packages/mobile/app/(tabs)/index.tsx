@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { colores, esNavidad } from '../../src/lib/tema'
+import { colores, saludoFiesta } from '../../src/lib/tema'
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native'
 import { useHomeDatos, useDataInit } from '@topcode/shared'
 import { useAuth } from '../../src/contexts/AuthContext'
@@ -21,7 +21,7 @@ export default function HomeScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.greeting}>{saludo()}, {usuario?.nombre?.split(' ')[0]}</Text>
       <Text style={styles.clase}>{usuario?.clase ?? 'Sin clase asignada'}</Text>
-      {esNavidad && <Text style={styles.fiestas}>❄ Felices fiestas ❄</Text>}
+      {saludoFiesta && <Text style={styles.fiestas}>{saludoFiesta}</Text>}
 
       {/* Próximo evento */}
       {proximoEvento && (

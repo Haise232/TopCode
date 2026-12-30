@@ -1,8 +1,7 @@
 import { useId, useState, type ElementType } from 'react'
 import { BookMarked, FileText, HelpCircle, Loader2, MessageSquare, Search, Sparkles } from 'lucide-react'
-import { useTheme } from '../../contexts/ThemeContext'
 import { tinta } from '../../lib/tinta'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { Button } from '../ui'
 import { cn } from '../ui/cn'
 import { FOCO, SUPERFICIE, SUPERFICIE_PULSABLE, materiaColor, mez } from '../ui/estilos'
@@ -64,7 +63,6 @@ function Vacio({ Icon, mensaje }: { Icon: ElementType; mensaje: string }) {
 }
 
 export default function ExplorarView({ data, loading, error, onBuscar, onIr }: ExplorarViewProps) {
-  const { navidad } = useTheme()
   const idBuscar = useId()
   const [q, setQ] = useState('')
 
@@ -84,7 +82,7 @@ export default function ExplorarView({ data, loading, error, onBuscar, onIr }: E
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
               <h1 className="font-extrabold text-3xl md:text-4xl tracking-tight text-text-primary">Explorar</h1>
-              {navidad && <Copo size={18} className="text-gold-light" />}
+              <Adorno size={18} className="text-gold-light" />
             </div>
             <p className="mt-2 text-sm text-text-muted max-w-lg">Apuntes, prompts de IA y conversaciones de todos tus compañeros.</p>
           </div>

@@ -6,7 +6,7 @@ export default {
   theme: {
     extend: {
       // Los colores de marca salen de variables CSS (index.css) para poder cambiar de
-      // tema por temporada (clásico / navidad) sin tocar los componentes.
+      // tema por temporada (clásico / navidad / carnaval) sin tocar los componentes.
       colors: {
         bg:           'rgb(var(--c-bg) / <alpha-value>)',
         surface:      'rgb(var(--c-surface) / <alpha-value>)',

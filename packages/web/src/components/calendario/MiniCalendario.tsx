@@ -1,8 +1,9 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { EventoCalendario } from '@topcode/shared'
 import { useTheme } from '../../contexts/ThemeContext'
+import { esDiaSenalado } from '../../lib/temporada'
 import { tipoEventoConfig } from '../../lib/tiposEvento'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { cn } from '../ui/cn'
 import { FOCO, SUPERFICIE, mez } from '../ui/estilos'
 import { MESES, diasEnMes, primerDiaMes } from './tipos'
@@ -13,11 +14,6 @@ const BOTON_MES = cn(
   'w-9 h-9 flex items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-ov/[0.06] hover:text-text-primary',
   FOCO,
 )
-
-/** Fechas señaladas en temporada navideña: 24, 25 y 31 de diciembre y 6 de enero. */
-function esFestivo(mes: number, dia: number) {
-  return (mes === 11 && (dia === 24 || dia === 25 || dia === 31)) || (mes === 0 && dia === 6)
-}
 
 export default function MiniCalendario({
   eventos, onDiaClick, diaHighlight, viewYear, viewMonth, onPrevMonth, onNextMonth, onHoy,
@@ -32,7 +28,7 @@ export default function MiniCalendario({
   /** Vuelve al mes actual (solo se ofrece si no estás en él). */
   onHoy?: () => void
 }) {
-  const { navidad } = useTheme()
+  const { tema } = useTheme()
   const hoy = new Date()
   const esMesActual = hoy.getFullYear() === viewYear && hoy.getMonth() === viewMonth
 
@@ -91,7 +87,7 @@ export default function MiniCalendario({
           const info = diasConEvento.get(dia)
           const fs = fechaStr(dia)
           const resaltado = diaHighlight === fs
-          const festivo = navidad && !esHoy && esFestivo(viewMonth, dia)
+          const festivo = !esHoy && esDiaSenalado(tema, viewYear, viewMonth, dia)
 
           const contenido = (
             <>
@@ -109,7 +105,7 @@ export default function MiniCalendario({
               >
                 {dia}
               </span>
-              {festivo && <Copo size={8} className="absolute top-0.5 right-1.5 text-gold-light" />}
+              {festivo && <Adorno size={8} className="absolute top-0.5 right-1.5 text-gold-light" />}
               {info && (
                 <span className="absolute bottom-0 left-1/2 -translate-x-1/2 flex gap-0.5" aria-hidden="true">
                   {info.colores.map(c => <span key={c} className="w-1 h-1 rounded-full" style={{ background: c }} />)}

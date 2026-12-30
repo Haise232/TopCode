@@ -2,7 +2,7 @@ import { Calendar, ChevronRight, ClipboardCheck, Clock, MessageCircle } from 'lu
 import type { ElementType } from 'react'
 import { fechaLimiteEvento as fechaLimite, type EventoCalendario } from '@topcode/shared'
 import { TipoEventoBadge } from '../../lib/tiposEvento'
-import { Copo } from '../Navidad'
+import { Adorno } from '../Temporada'
 import { cn } from '../ui/cn'
 import { tinta } from '../../lib/tinta'
 import { EnlaceAccion, Seccion } from '../ui/Seccion'
@@ -113,7 +113,7 @@ function CuentaAtras({ texto, especial }: { texto: string; especial: boolean }) 
       }}
     >
       <span className="w-9 h-9 shrink-0 flex items-center justify-center rounded-full bg-gold/20 text-gold-light">
-        <Copo size={18} className={especial ? 'motion-safe:animate-twinkle' : undefined} />
+        <Adorno size={18} className={especial ? 'motion-safe:animate-twinkle' : undefined} />
       </span>
       <p className="text-sm font-semibold text-gold-light">{texto}</p>
     </div>

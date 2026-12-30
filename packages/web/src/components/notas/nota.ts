@@ -19,9 +19,9 @@ export function groupByMateria(notas: Nota[]): Record<string, Nota[]> {
 
 export type Nivel = 'oro' | 'bien' | 'justo' | 'suspenso'
 
-/** Nivel de una nota. El dorado solo existe en Navidad (≥ 9). */
-export function nivelNota(valor: number, navidad: boolean): Nivel {
-  if (navidad && valor >= 9) return 'oro'
+/** Nivel de una nota. El dorado solo existe en los temas de fiesta (≥ 9). */
+export function nivelNota(valor: number, fiesta: boolean): Nivel {
+  if (fiesta && valor >= 9) return 'oro'
   if (valor >= 7) return 'bien'
   if (valor >= 5) return 'justo'
   return 'suspenso'

@@ -2,7 +2,7 @@ import type { ElementType, ReactNode } from 'react'
 import { ArrowUpRight, CalendarDays, Code, Github, Globe, GraduationCap, Linkedin, MessageCircle, PenLine, Shield, UserX, Users } from 'lucide-react'
 import { claseInfo } from '@topcode/shared'
 import { tinta } from '../../lib/tinta'
-import { GorroNavidad } from '../Navidad'
+import { Gorro } from '../Temporada'
 import { cn } from '../ui/cn'
 import { SUPERFICIE, FOCO, mez } from '../ui/estilos'
 import { SkeletonBox } from '../Skeleton'
@@ -125,7 +125,7 @@ export default function PerfilPublicoView({ perfil, onVolver, onMensaje, onEdita
           {/* Avatar + acciones */}
           <div className="flex items-end justify-between gap-3 -mt-12 sm:-mt-14">
             <div className="relative shrink-0">
-              <GorroNavidad className="-top-5 -left-3 w-12 -rotate-12 z-10" />
+              <Gorro className="-top-5 -left-3 w-12 -rotate-12 z-10" />
               <div className="w-24 h-24 sm:w-28 sm:h-28 overflow-hidden flex items-center justify-center rounded-3xl bg-surface ring-4 ring-surface shadow-card">
                 {perfil.avatar_url
                   ? <img src={perfil.avatar_url} alt={`Foto de ${perfil.nombre}`} className="w-full h-full object-cover" />

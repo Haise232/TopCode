@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { GraduationCap, Shield, Users } from 'lucide-react'
 import { claseInfo } from '@topcode/shared'
 import { tinta } from '../../lib/tinta'
-import { GorroNavidad } from '../Navidad'
+import { Gorro } from '../Temporada'
 import { SUPERFICIE, mez } from '../ui/estilos'
 import { cn } from '../ui/cn'
 
@@ -17,7 +17,7 @@ function Chip({ children, color, style }: { children: ReactNode; color?: string;
   )
 }
 
-/** Tarjeta de identidad: avatar (con gorro en Navidad), nombre, rol y clase. `ranuras` pinta contenido bajo la cabecera. */
+/** Tarjeta de identidad: avatar (con gorro o tocado según la temporada), nombre, rol y clase. `ranuras` pinta contenido bajo la cabecera. */
 export default function Identidad({
   nombre, rol, esSuperadmin, clase, avatarUrl, email, accionAvatar, children, className,
 }: {
@@ -38,7 +38,7 @@ export default function Identidad({
     <div className={cn(SUPERFICIE, 'p-5 flex flex-col gap-5', className)}>
       <div className="flex lg:flex-col items-center lg:items-start gap-4 lg:gap-5">
         <div className="relative shrink-0">
-          <GorroNavidad className="-top-5 -left-3 w-12 -rotate-12 z-10" />
+          <Gorro className="-top-5 -left-3 w-12 -rotate-12 z-10" />
           <div className="w-20 h-20 lg:w-24 lg:h-24 overflow-hidden flex items-center justify-center rounded-2xl bg-primary/15">
             {avatarUrl
               ? <img src={avatarUrl} alt={`Foto de ${nombre}`} className="w-full h-full object-cover" />

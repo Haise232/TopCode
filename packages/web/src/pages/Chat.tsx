@@ -5,8 +5,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 import { usePublicMensajes, usePrivateMensajes, type Usuario, type UsuarioPublico } from '@topcode/shared'
 import { markChatVisited } from '../hooks/useUnreadCounts'
-import { useTheme } from '../contexts/ThemeContext'
-import { Copo } from '../components/Navidad'
+import { Adorno } from '../components/Temporada'
 import { Avatar } from '../components/chat/Avatar'
 import Hilo, { CabeceraHilo, SinConversacion, VacioCanal, VacioPrivado } from '../components/chat/Hilo'
 import { ListaUsuarios, PanelConversaciones } from '../components/chat/Conversaciones'
@@ -35,7 +34,6 @@ function formatDate(ts: string) {
 
 // ── Public chat ──────────────────────────────────────────────────────────────
 function PublicChat({ usuario, onVolver }: { usuario: Usuario; onVolver: () => void }) {
-  const { navidad } = useTheme()
   const navigate = useNavigate()
   const canalActivo = CANAL_GENERAL.id
 
@@ -104,7 +102,7 @@ function PublicChat({ usuario, onVolver }: { usuario: Usuario; onVolver: () => v
           titulo={
             <>
               {CANAL_GENERAL.label}
-              {navidad && <Copo size={13} className="inline-block ml-1.5 -mt-0.5 text-gold-light" />}
+              <Adorno size={13} className="inline-block ml-1.5 -mt-0.5 text-gold-light" />
             </>
           }
           subtitulo={

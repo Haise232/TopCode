@@ -1,17 +1,15 @@
 import type { ElementType, ReactNode } from 'react'
 import { CloudOff, Clock, Download, Share, UserX, X } from 'lucide-react'
-import { useTheme } from '../../contexts/ThemeContext'
-import { Nieve } from '../Pattern'
+import { Particulas } from '../Temporada'
 import { cn } from '../ui/cn'
 import { FOCO, SUPERFICIE } from '../ui/estilos'
 import { BOTON_PRINCIPAL, LogoMarca, Nombre } from './Marca'
 
 /** Pantalla a pantalla completa con una sola columna centrada (avisos y cambio de contraseña). */
 export function PantallaCentrada({ children, ancho = 'max-w-[400px]' }: { children: ReactNode; ancho?: string }) {
-  const { navidad } = useTheme()
   return (
     <main className="min-h-screen flex items-center justify-center px-5 py-8 sm:p-8 bg-bg relative">
-      {navidad && <div className="absolute inset-0 pointer-events-none"><Nieve densidad={0.6} /></div>}
+      <div className="absolute inset-0 pointer-events-none"><Particulas densidad={0.6} /></div>
       <div className={cn('w-full relative', ancho)}>
         <div className="flex items-center gap-3 mb-8">
           <LogoMarca />
