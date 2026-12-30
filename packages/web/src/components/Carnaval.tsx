@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { useTheme } from '../contexts/ThemeContext'
+import LienzoParticulas, { type Receta } from './LienzoParticulas'
 
 /* Adornos del Carnaval de Las Palmas de Gran Canaria. Se usan a través de Temporada.tsx,
    que los pinta solo con ese tema. Colores en index.css ([data-theme="carnaval"]). */
@@ -200,128 +201,67 @@ interface Pieza {
 
 const FORMAS: Forma[] = ['papel', 'papel', 'papel', 'punto', 'cinta', 'nota']
 
-/** Confeti que cae despacio dibujado en canvas, con alguna serpentina y nota musical. */
-export function Confeti({ densidad = 1 }: { densidad?: number }) {
-  const ref = useRef<HTMLCanvasElement>(null)
-  const { modo } = useTheme()
-
-  useEffect(() => {
-    const canvas = ref.current
-    const ctx = canvas?.getContext('2d')
-    if (!canvas || !ctx) return
-
-    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const estilo = getComputedStyle(canvas)
-    const colores = COMPARSA.map(n => `rgb(${estilo.getPropertyValue(`--c-${n}`).trim()})`)
-    let ancho = 0
-    let alto = 0
-    let piezas: Pieza[] = []
-    let raf = 0
-    let ultimo = performance.now()
-
-    const nueva = (yAleatoria: boolean): Pieza => {
-      const t = 3 + Math.random() * 3.5
-      return {
-        forma: FORMAS[Math.floor(Math.random() * FORMAS.length)],
-        x: Math.random() * ancho,
-        y: yAleatoria ? Math.random() * alto : -20,
-        t,
-        vy: 10 + t * 4,
-        fase: Math.random() * Math.PI * 2,
-        amp: 8 + Math.random() * 18,
-        giro: Math.random() * Math.PI * 2,
-        vGiro: (Math.random() - 0.5) * 1.4,
-        vuelta: Math.random() * Math.PI * 2,
-        vVuelta: 1 + Math.random() * 2,
-        color: Math.floor(Math.random() * colores.length),
-        alfa: 0.35 + Math.random() * 0.4,
-      }
+const CONFETI: Receta<Pieza> = {
+  colores: COMPARSA,
+  cantidad: (ancho, alto) => Math.min(80, (ancho * alto) / 18000 + 6),
+  nueva({ ancho, alto, colores }, repartida) {
+    const t = 3 + Math.random() * 3.5
+    return {
+      forma: FORMAS[Math.floor(Math.random() * FORMAS.length)],
+      x: Math.random() * ancho,
+      y: repartida ? Math.random() * alto : -20,
+      t,
+      vy: 10 + t * 4,
+      fase: Math.random() * Math.PI * 2,
+      amp: 8 + Math.random() * 18,
+      giro: Math.random() * Math.PI * 2,
+      vGiro: (Math.random() - 0.5) * 1.4,
+      vuelta: Math.random() * Math.PI * 2,
+      vVuelta: 1 + Math.random() * 2,
+      color: Math.floor(Math.random() * colores.length),
+      alfa: 0.35 + Math.random() * 0.4,
     }
-
-    const pintar = (p: Pieza) => {
-      const { t } = p
-      ctx.save()
-      ctx.translate(p.x + Math.sin(p.fase) * p.amp, p.y)
-      // Las notas se balancean pero no se ponen boca abajo
-      ctx.rotate(p.forma === 'nota' ? Math.sin(p.giro) * 0.35 : p.giro)
-      ctx.globalAlpha = p.alfa
-      ctx.fillStyle = ctx.strokeStyle = colores[p.color]
+  },
+  mover(p, dt, { alto }) {
+    p.y += p.vy * dt
+    p.fase += dt * 0.7
+    p.giro += dt * p.vGiro
+    p.vuelta += dt * p.vVuelta
+    return p.y <= alto + 20
+  },
+  pintar(p, { ctx, colores }) {
+    const { t } = p
+    ctx.translate(p.x + Math.sin(p.fase) * p.amp, p.y)
+    // Las notas se balancean pero no se ponen boca abajo
+    ctx.rotate(p.forma === 'nota' ? Math.sin(p.giro) * 0.35 : p.giro)
+    ctx.globalAlpha = p.alfa
+    ctx.fillStyle = ctx.strokeStyle = colores[p.color]
+    ctx.lineCap = 'round'
+    ctx.beginPath()
+    if (p.forma === 'papel') {
+      ctx.scale(1, Math.cos(p.vuelta))   // el papelillo da vueltas sobre sí mismo
+      ctx.fillRect(-t * 0.9, -t * 0.55, t * 1.8, t * 1.1)
+    } else if (p.forma === 'punto') {
+      ctx.arc(0, 0, t * 0.55, 0, Math.PI * 2)
+      ctx.fill()
+    } else if (p.forma === 'cinta') {
+      ctx.lineWidth = 1.6
+      for (let i = 0; i <= 16; i++) ctx.lineTo((i - 8) * t * 0.28, Math.sin(i * 0.95 + p.vuelta) * t * 0.6)
+      ctx.stroke()
+    } else {
+      ctx.lineWidth = 1.4
+      ctx.ellipse(-t * 0.4, t * 0.9, t * 0.62, t * 0.46, -0.35, 0, Math.PI * 2)
+      ctx.fill()
       ctx.beginPath()
-      if (p.forma === 'papel') {
-        ctx.scale(1, Math.cos(p.vuelta))   // el papelillo da vueltas sobre sí mismo
-        ctx.fillRect(-t * 0.9, -t * 0.55, t * 1.8, t * 1.1)
-      } else if (p.forma === 'punto') {
-        ctx.arc(0, 0, t * 0.55, 0, Math.PI * 2)
-        ctx.fill()
-      } else if (p.forma === 'cinta') {
-        ctx.lineWidth = 1.6
-        ctx.lineCap = 'round'
-        for (let i = 0; i <= 16; i++) ctx.lineTo((i - 8) * t * 0.28, Math.sin(i * 0.95 + p.vuelta) * t * 0.6)
-        ctx.stroke()
-      } else {
-        ctx.lineWidth = 1.4
-        ctx.lineCap = 'round'
-        ctx.ellipse(-t * 0.4, t * 0.9, t * 0.62, t * 0.46, -0.35, 0, Math.PI * 2)
-        ctx.fill()
-        ctx.beginPath()
-        ctx.moveTo(t * 0.14, t * 0.8)
-        ctx.lineTo(t * 0.14, -t * 1.3)
-        ctx.quadraticCurveTo(t * 0.4, -t * 0.6, t, -t * 0.4)
-        ctx.stroke()
-      }
-      ctx.restore()
+      ctx.moveTo(t * 0.14, t * 0.8)
+      ctx.lineTo(t * 0.14, -t * 1.3)
+      ctx.quadraticCurveTo(t * 0.4, -t * 0.6, t, -t * 0.4)
+      ctx.stroke()
     }
+  },
+}
 
-    const dibujar = (dt: number) => {
-      ctx.clearRect(0, 0, ancho, alto)
-      for (const p of piezas) {
-        p.y += p.vy * dt
-        p.fase += dt * 0.7
-        p.giro += dt * p.vGiro
-        p.vuelta += dt * p.vVuelta
-        if (p.y > alto + 20) Object.assign(p, nueva(false))
-        pintar(p)
-      }
-    }
-
-    const redimensionar = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      ancho = canvas.clientWidth
-      alto = canvas.clientHeight
-      canvas.width = ancho * dpr
-      canvas.height = alto * dpr
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      piezas = Array.from({ length: Math.round(Math.min(80, (ancho * alto) / 18000 + 6) * densidad) }, () => nueva(true))
-      dibujar(0)
-    }
-
-    const bucle = (ahora: number) => {
-      const dt = Math.min((ahora - ultimo) / 1000, 0.05)
-      ultimo = ahora
-      dibujar(dt)
-      raf = requestAnimationFrame(bucle)
-    }
-
-    const visibilidad = () => {
-      cancelAnimationFrame(raf)
-      if (!document.hidden && !quieto) {
-        ultimo = performance.now()
-        raf = requestAnimationFrame(bucle)
-      }
-    }
-
-    redimensionar()
-    const ro = new ResizeObserver(redimensionar)
-    ro.observe(canvas)
-    document.addEventListener('visibilitychange', visibilidad)
-    visibilidad()
-
-    return () => {
-      cancelAnimationFrame(raf)
-      ro.disconnect()
-      document.removeEventListener('visibilitychange', visibilidad)
-    }
-  }, [densidad, modo])
-
-  return <canvas ref={ref} className="absolute inset-0 block w-full h-full" aria-hidden="true" />
+/** Confeti que cae despacio, con alguna serpentina y nota musical. */
+export function Confeti({ densidad }: { densidad?: number }) {
+  return <LienzoParticulas receta={CONFETI} densidad={densidad} />
 }

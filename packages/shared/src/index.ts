@@ -26,7 +26,9 @@ export type {
 // Cache
 export { cacheGet, cacheSet, cacheInvalidate, cacheInvalidatePrefix } from './lib/cache'
 
-// Carnaval (temporada)
+// Temporadas (temas por fecha)
+export type { Tema } from './lib/temporada'
+export { diasHasta, temaDeTemporada } from './lib/temporada'
 export { actoCarnaval, carnavalDe, cuentaAtrasCarnaval, esCarnaval, esTemporadaCarnaval, martesDeCarnaval } from './lib/carnaval'
 
 // Constants

@@ -79,6 +79,8 @@ export function VacioCanal() {
         <p className="font-bold text-lg text-text-primary">El canal está tranquilo por ahora</p>
         <p className="text-sm leading-relaxed max-w-xs text-text-muted">
           {tema === 'navidad' ? 'Sé el primero en escribir algo y reparte un poco de espíritu navideño'
+            : tema === 'reyes' ? 'Sé el primero en escribir algo: ¿qué te han traído los Reyes?'
+            : tema === 'sanvalentin' ? 'Sé el primero en escribir algo y mándale un saludo a la clase'
             : tema === 'carnaval' ? 'Sé el primero en escribir algo y que empiece la fiesta'
             : 'Sé el primero en escribir algo y empieza la conversación'}
         </p>

@@ -90,19 +90,19 @@ export default function Disenos() {
     <div className="flex flex-col gap-8">
       <Seccion titulo="Temas" subtitulo="La web cambia sola según la fecha. Lo que pruebes aquí solo lo ves tú, en esta pestaña del navegador."
         extra={<SelectorModo />}>
-        <div role="radiogroup" aria-label="Tema" className="grid gap-3 sm:grid-cols-3">
+        <div role="radiogroup" aria-label="Tema" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {TEMAS.map(t => {
             const { nombre, fechas } = infoTema(t)
             const activo = elegido === t
             return (
               <button key={t} type="button" role="radio" aria-checked={activo} onClick={() => setElegido(t)}
-                className={cn(SUPERFICIE, 'p-4 text-left transition-shadow hover:shadow-card-hover', FOCO, activo && 'ring-2 ring-primary')}>
+                className={cn(SUPERFICIE, 'flex flex-col p-4 text-left transition-shadow hover:shadow-card-hover', FOCO, activo && 'ring-2 ring-primary')}>
                 <MuestraTema tema={t} className="flex items-center gap-1.5">
-                  {MUESTRAS.map(m => <span key={m} className={cn('w-6 h-6 rounded-full border border-ov/[0.12]', m)} />)}
+                  {MUESTRAS.map(m => <span key={m} className={cn('w-5 h-5 rounded-full border border-ov/[0.12]', m)} />)}
                   <Adorno size={18} className="ml-auto text-gold-light" />
                 </MuestraTema>
                 <p className="mt-3 text-sm font-bold text-text-primary">{nombre}</p>
-                <p className="mt-0.5 flex items-center justify-between gap-2 text-xs text-text-muted">
+                <p className="mt-0.5 flex flex-wrap items-center justify-between gap-x-2 text-xs text-text-muted">
                   {fechas}
                   {enLaWeb === t && (
                     <span className="inline-flex items-center gap-1 font-semibold text-teal-light"><Check size={12} aria-hidden="true" />En la web ahora</span>

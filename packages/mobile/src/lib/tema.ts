@@ -1,5 +1,5 @@
-// Paleta centralizada por temporadas: clásico, navidad (1 nov – 7 ene) y carnaval (8 ene – fin de fiesta).
-import { esCarnaval, esTemporadaCarnaval } from '@topcode/shared'
+// Paletas por temporada; las fechas de cada tema están en @topcode/shared (lib/temporada.ts).
+import { esCarnaval, temaDeTemporada, type Tema } from '@topcode/shared'
 
 export interface Paleta {
   bg: string
@@ -64,22 +64,46 @@ export const CARNAVAL: Paleta = {
   textMuted: '#927eaa',
 }
 
-export type Temporada = 'navidad' | 'carnaval' | 'clasico'
-
-export function temaDeTemporada(fecha: Date = new Date()): Temporada {
-  const mes = fecha.getMonth() + 1 // 1-12
-  const dia = fecha.getDate()
-  if (mes === 11) return 'navidad'
-  if (mes === 12) return 'navidad'
-  if (mes === 1 && dia <= 7) return 'navidad'
-  if (esTemporadaCarnaval(fecha)) return 'carnaval'
-  return 'clasico'
+// Reyes «Noche de Oriente»: desierto al anochecer, ámbar y oro (igual que la web en oscuro)
+export const REYES: Paleta = {
+  bg: '#1c111a',
+  surface: '#2b1b26',
+  surface2: '#372430',
+  border: '#4d3444',
+  primary: '#d07e28',
+  primaryDark: '#a45c14',
+  primaryLight: '#f7c47a',
+  teal: '#48b48c',
+  gold: '#f2c454',
+  text: '#fcf4ea',
+  textSecondary: '#d4bcb4',
+  textMuted: '#a68a88',
 }
 
-const PALETAS: Record<Temporada, Paleta> = { clasico: CLASICO, navidad: NAVIDAD, carnaval: CARNAVAL }
-const SALUDOS: Record<Temporada, string | null> = {
+// San Valentín: vino, rosa y coral (igual que la web en oscuro)
+export const SAN_VALENTIN: Paleta = {
+  bg: '#220c16',
+  surface: '#331522',
+  surface2: '#421d2d',
+  border: '#5a2b3e',
+  primary: '#ec526c',
+  primaryDark: '#ba2442',
+  primaryLight: '#ffa8b6',
+  teal: '#5cbea4',
+  gold: '#f6ba78',
+  text: '#fff0f2',
+  textSecondary: '#deb4be',
+  textMuted: '#b0828e',
+}
+
+const PALETAS: Record<Tema, Paleta> = {
+  clasico: CLASICO, navidad: NAVIDAD, reyes: REYES, sanvalentin: SAN_VALENTIN, carnaval: CARNAVAL,
+}
+const SALUDOS: Record<Tema, string | null> = {
   clasico: null,
   navidad: '❄ Felices fiestas ❄',
+  reyes: '👑 Felices Reyes 👑',
+  sanvalentin: '♥ Feliz San Valentín ♥',
   carnaval: esCarnaval() ? '🎭 Feliz Carnaval 🎭' : '🎭 Ya huele a Carnaval 🎭',
 }
 

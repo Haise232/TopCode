@@ -6,7 +6,7 @@ import {
 interface ThemeContextValue {
   /** Tema que se está pintando: el de temporada o, si hay vista previa, el elegido. */
   tema: Tema
-  /** Hay decoración de temporada (Navidad o Carnaval). */
+  /** Hay decoración de temporada (Navidad, Reyes, San Valentín o Carnaval). */
   fiesta: boolean
   /** Claro (por defecto) u oscuro; lo elige cada usuario y se recuerda en el navegador. */
   modo: Modo

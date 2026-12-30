@@ -112,7 +112,7 @@ export function AccesoLayout({ panel, children }: { panel: Parameters<typeof Pan
   )
 }
 
-/** Píldora con la cuenta atrás de la temporada (Navidad o Carnaval). */
+/** Píldora con la cuenta atrás de la temporada. */
 export function CuentaAtras({ className }: { className?: string }) {
   const { tema } = useTheme()
   const cuenta = cuentaAtrasDe(tema)

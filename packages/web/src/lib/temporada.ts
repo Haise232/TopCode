@@ -1,9 +1,9 @@
-import { actoCarnaval, carnavalDe, cuentaAtrasCarnaval, esCarnaval, esTemporadaCarnaval } from '@topcode/shared'
+import { actoCarnaval, carnavalDe, cuentaAtrasCarnaval, diasHasta, esCarnaval, temaDeTemporada, type Tema } from '@topcode/shared'
 
-export type Tema = 'clasico' | 'navidad' | 'carnaval'
+export { temaDeTemporada, type Tema }
 export type Modo = 'claro' | 'oscuro'
 
-export const TEMAS: readonly Tema[] = ['clasico', 'navidad', 'carnaval']
+export const TEMAS: readonly Tema[] = ['clasico', 'navidad', 'reyes', 'carnaval', 'sanvalentin']
 
 const MODO_KEY = 'topcode:modo'
 const VISTA_KEY = 'topcode:vista-tema'
@@ -52,23 +52,9 @@ export function temaActivo(): Tema {
   return vistaGuardada() ?? temaDeTemporada()
 }
 
-/**
- * Tema de temporada. Navidad va del 1 de noviembre al 7 de enero (Reyes) y Carnaval
- * del 8 de enero al último día de fiesta; el resto del año, el tema clásico.
- */
-export function temaDeTemporada(fecha = new Date()): Tema {
-  const mes = fecha.getMonth() // 0 = enero
-  const dia = fecha.getDate()
-  if (mes === 11) return 'navidad'
-  if (mes === 10) return 'navidad'
-  if (mes === 0 && dia <= 7) return 'navidad'
-  if (esTemporadaCarnaval(fecha)) return 'carnaval'
-  return 'clasico'
-}
-
 const THEME_COLOR: Record<Modo, Record<Tema, string>> = {
-  oscuro: { clasico: '#0f1117', navidad: '#0b1226', carnaval: '#160b26' },
-  claro:  { clasico: '#f5f7f9', navidad: '#f8f4ed', carnaval: '#fbf7fc' },
+  oscuro: { clasico: '#0f1117', navidad: '#0b1226', carnaval: '#160b26', reyes: '#1c111a', sanvalentin: '#220c16' },
+  claro:  { clasico: '#f5f7f9', navidad: '#f8f4ed', carnaval: '#fbf7fc', reyes: '#fef8e8', sanvalentin: '#fff5f6' },
 }
 
 /** Aplica tema y modo en <html> antes del primer render para evitar el parpadeo. */
@@ -96,38 +82,65 @@ export function cuentaAtrasNavidad(): { texto: string; especial: boolean } | nul
   const hoy = new Date()
   const mes = hoy.getMonth()
   const dia = hoy.getDate()
-  if (mes === 0 && dia === 6) return { texto: '¡Felices Reyes!', especial: true }
-  if (mes === 0 && dia === 7) return { texto: '¡Felices Reyes!', especial: true }
   if (mes === 0 || (mes === 11 && dia >= 26)) return { texto: '¡Feliz año nuevo!', especial: true }
   if (mes === 11 && dia === 25) return { texto: '¡Feliz Navidad!', especial: true }
   if (mes === 11 && dia === 24) return { texto: '¡Hoy es Nochebuena!', especial: true }
   return { texto: dias === 1 ? 'Falta 1 día para Navidad' : `Faltan ${dias} días para Navidad`, especial: false }
 }
 
-/** Cuenta atrás del tema (Navidad o el próximo acto de Carnaval); null si no toca. */
+/** «Falta 1 día para…» / «Faltan N días para…» */
+const faltan = (dias: number, que: string) => ({ texto: `${dias === 1 ? 'Falta 1 día' : `Faltan ${dias} días`} para ${que}`, especial: false })
+
+function cuentaAtrasReyes(hoy = new Date()) {
+  const mes = hoy.getMonth(), dia = hoy.getDate()
+  if (mes === 0 && dia === 5) return { texto: '¡Hoy es la Noche de Reyes!', especial: true }
+  if (mes === 0 && (dia === 6 || dia === 7)) return { texto: '¡Felices Reyes!', especial: true }
+  return faltan(diasHasta(0, 6, hoy), 'Reyes')
+}
+
+function cuentaAtrasSanValentin(hoy = new Date()) {
+  const dias = diasHasta(1, 14, hoy)
+  return dias === 0 ? { texto: '¡Feliz San Valentín!', especial: true } : faltan(dias, 'San Valentín')
+}
+
+/** Cuenta atrás del tema (Navidad, Reyes, San Valentín o el próximo acto de Carnaval); null si no toca. */
 export function cuentaAtrasDe(tema: Tema): { texto: string; especial: boolean } | null {
-  if (tema === 'navidad') return cuentaAtrasNavidad()
-  if (tema === 'carnaval') return cuentaAtrasCarnaval()
-  return null
+  switch (tema) {
+    case 'navidad': return cuentaAtrasNavidad()
+    case 'reyes': return cuentaAtrasReyes()
+    case 'sanvalentin': return cuentaAtrasSanValentin()
+    case 'carnaval': return cuentaAtrasCarnaval()
+    case 'clasico': return null
+  }
 }
 
 /** Saludo de temporada para la cabecera de Inicio (null en el tema clásico). */
 export function saludoDe(tema: Tema): string | null {
-  if (tema === 'navidad') return 'Felices fiestas'
-  if (tema === 'carnaval') return esCarnaval() ? 'Feliz Carnaval' : 'Ya huele a Carnaval'
-  return null
+  switch (tema) {
+    case 'navidad': return 'Felices fiestas'
+    case 'reyes': return 'Felices Reyes'
+    case 'sanvalentin': return 'Feliz San Valentín'
+    case 'carnaval': return esCarnaval() ? 'Feliz Carnaval' : 'Ya huele a Carnaval'
+    case 'clasico': return null
+  }
 }
 
-/** Días señalados en el calendario según el tema: Navidad (24, 25, 31 dic y 6 ene) o los actos de Carnaval. */
+/** Días señalados en el calendario según el tema. */
 export function esDiaSenalado(tema: Tema, anio: number, mes: number, dia: number): boolean {
-  if (tema === 'navidad') return (mes === 11 && (dia === 24 || dia === 25 || dia === 31)) || (mes === 0 && dia === 6)
-  if (tema === 'carnaval') return actoCarnaval(anio, mes, dia) !== null
-  return false
+  switch (tema) {
+    case 'navidad': return (mes === 11 && (dia === 24 || dia === 25 || dia === 31)) || (mes === 0 && dia === 6)
+    case 'reyes': return mes === 0 && (dia === 5 || dia === 6)
+    case 'sanvalentin': return mes === 1 && dia === 14
+    case 'carnaval': return actoCarnaval(anio, mes, dia) !== null
+    case 'clasico': return false
+  }
 }
 
 /** Nombre y fechas de cada tema, para el panel de diseños. */
 export function infoTema(tema: Tema, hoy = new Date()): { nombre: string; fechas: string } {
-  if (tema === 'navidad') return { nombre: 'Navidad y Fin de Año', fechas: '1 nov – 7 ene' }
+  if (tema === 'navidad') return { nombre: 'Navidad y Fin de Año', fechas: '1 nov – 1 ene' }
+  if (tema === 'reyes') return { nombre: 'Reyes Magos', fechas: '2 – 7 ene' }
+  if (tema === 'sanvalentin') return { nombre: 'San Valentín', fechas: '12 – 14 feb' }
   if (tema === 'clasico') return { nombre: 'Clásico', fechas: 'Resto del año' }
   const esteAnio = carnavalDe(hoy.getFullYear()).fin
   const fin = hoy.getTime() < esteAnio.getTime() + 86_400_000 ? esteAnio : carnavalDe(hoy.getFullYear() + 1).fin

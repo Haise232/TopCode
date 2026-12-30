@@ -1,5 +1,7 @@
 import { temaActivo, type Tema } from '../lib/temporada'
 import LoadingCarnaval from './LoadingCarnaval'
+import LoadingReyes from './LoadingReyes'
+import LoadingSanValentin from './LoadingSanValentin'
 import { cn } from './ui/cn'
 import { Nieve } from './Nieve'
 
@@ -8,6 +10,8 @@ import { Nieve } from './Nieve'
 export default function Loading({ tema = temaActivo(), muestra = false }: { tema?: Tema; muestra?: boolean }) {
   const alto = muestra ? '' : 'min-h-screen'
   if (tema === 'navidad') return <LoadingNavidad alto={alto} />
+  if (tema === 'reyes') return <LoadingReyes alto={alto} />
+  if (tema === 'sanvalentin') return <LoadingSanValentin alto={alto} />
   if (tema === 'carnaval') return <LoadingCarnaval alto={alto} />
   return <LoadingTerminal alto={alto} />
 }
